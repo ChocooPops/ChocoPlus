@@ -769,7 +769,7 @@ Le fichier `package.json` contient la configuration complète :
   "appId": "com.choco.plus",
   "productName": "ChocoPlus",
   "files": [
-    "dist/**/*",
+    "dist/choco-plus/**/*",
     "app.js",
     "media-player.js",
     "preload.js",
