@@ -1,6 +1,6 @@
 # 🍫 ChocoPlus
 
-[![Electron](https://img.shields.io/badge/Electron-33.4.11-blue.svg)](https://www.electronjs.org/)
+[![Electron](https://img.shields.io/badge/Electron-45.8.2-blue.svg)](https://www.electronjs.org/)
 [![Angular](https://img.shields.io/badge/Angular-18.2.0-red.svg)](https://angular.io/)
 [![.NET](https://img.shields.io/badge/.NET-9.0-purple.svg)](https://dotnet.microsoft.com/)
 [![FFmpeg](https://img.shields.io/badge/FFmpeg-6.1+-green.svg)](https://ffmpeg.org/)
@@ -551,7 +551,7 @@ readonly availableLangs: LangOption[] = [
 
 ### Logiciels requis
 
-- **Node.js** : 18.x ou supérieur
+- **Node.js** : 22.12 ou supérieur
 - **npm** : 9.x ou supérieur
 - **.NET SDK** : 9.0 ou supérieur (uniquement pour compiler ChocoPlayer : l'application publiée n'a pas besoin de .NET)
 - **ffmpeg et ffprobe** : 6.1 ou supérieur, avec le support https (pour le lecteur intégré, voir [4. Ajouter ffmpeg](#4-ajouter-ffmpeg-lecteur-intégré))
@@ -865,7 +865,7 @@ ChocoPlus/
 
 | Technologie | Version | Usage |
 |------------|---------|-------|
-| Electron | 33.4.11 | Container desktop multiplateforme |
+| Electron | 45.8.2 | Container desktop multiplateforme |
 | Angular | 18.2.0 | Framework frontend |
 | Angular CDK | 17.0.0 | Component Dev Kit |
 | TypeScript | 5.5.2 | Langage de programmation |
@@ -885,7 +885,7 @@ ChocoPlus/
 | Technologie | Version | Usage |
 |------------|---------|-------|
 | ffmpeg / ffprobe | 6.1+ | Analyse des pistes, remux en MP4 fragmenté, conversion audio, extraction des sous-titres |
-| Media Source Extensions | Chromium (Electron 33) | Lecture du flux dans la balise `<video>`, décodage H.265 matériel |
+| Media Source Extensions | Chromium (Electron 45) | Lecture du flux dans la balise `<video>`, décodage H.265 matériel |
 | Protocole `chocostream://` | — | Flux ffmpeg servi à l'interface par le Main Process (`protocol.handle`) |
 
 ### Lecteur vidéo ChocoPlayer (C#/.NET)

@@ -1572,10 +1572,17 @@ ipcMain.handle('open-external', async (_event, url) => {
   await shell.openExternal(url);
 });
 
+// Without defaultPath, Electron (43+) always opens the dialog in Downloads instead of the last folder used.
+let lastDialogPath;
+
 ipcMain.handle('open-file-dialog', async () => {
   const result = await dialog.showOpenDialog({
     properties: ['openDirectory'],
+    defaultPath: lastDialogPath
   });
+  if (!result.canceled && result.filePaths.length > 0) {
+    lastDialogPath = result.filePaths[0];
+  }
   return result.filePaths;
 });
 
@@ -1622,8 +1629,7 @@ ipcMain.handle('delete-cache', async () => {
   await Promise.all([
     ses.clearCache(),
     ses.clearStorageData({
-      storages: ['cookies', 'sessionstorage', 'indexdb', 'websql', 'serviceworkers'],
-      quotas: ['temporary', 'persistent', 'syncable']
+      storages: ['cookies', 'indexdb', 'serviceworkers']
     })
   ]);
 });
